@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ESX7GDiKk3UIaVyOAVxAlBoqH4pZ6DFPzXFiFergAAo=' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com https://connect.facebook.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://static.wixstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net; media-src 'self'; frame-src https://www.googletagmanager.com https://*.doubleclick.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e8JK0dlXNwvg8uydEi2q+EL9nFna69/J5NJ+Dkqyyso=' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com https://connect.facebook.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://static.wixstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net; media-src 'self'; frame-src https://www.googletagmanager.com https://*.doubleclick.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F6F1EA">
@@ -106,6 +106,22 @@ h2.seccion{font-family:var(--serif);font-weight:400;color:var(--carbon);font-siz
   .btn.grande-cta{min-height:76px;font-size:17px;letter-spacing:.18em}
   .portada .accion{margin-top:6px}
 }
+
+.estado{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(47,52,52,.38);padding:0}
+.estado[hidden]{display:none}
+.estado .hoja{position:relative;width:100%;max-width:520px;background:var(--marfil);border-radius:var(--radio) var(--radio) 0 0;padding:28px 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;box-shadow:0 -10px 40px rgba(47,52,52,.22);animation:subir .42s var(--muelle)}
+@keyframes subir{from{transform:translateY(48px)}to{transform:none}}
+.estado h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.08;color:var(--carbon)}
+.estado p{color:var(--carbon)}
+.estado .sello{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--lino);color:var(--terracota)}
+.estado .sello svg{width:26px;height:26px;stroke:currentColor}
+.estado.aviso .sello{color:var(--gris)}
+.mini-pasos{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:8px;background:var(--blanco);border-radius:var(--radio-chico);padding:14px 16px;box-shadow:var(--sombra)}
+.mini-pasos li{counter-increment:p;display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:15px;color:var(--carbon)}
+.mini-pasos li::before{content:counter(p);flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--lino);font-family:var(--num);font-size:12px}
+.estado .liga{align-self:center}
+.estado .cerrar{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--gris)}
+@media (min-width:860px){.estado{align-items:center}.estado .hoja{border-radius:var(--radio)}}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 22px;border-radius:var(--radio-chico);font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;user-select:none;-webkit-user-select:none;transition:transform .16s var(--muelle),opacity .2s}
 .btn:active{transform:scale(.97)}
@@ -436,6 +452,22 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
   <a href="https://www.herazenter.com/">herazenter.com</a>
 </footer>
 
+<div class="estado" id="estado" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="estTitulo">
+    <span class="sello" id="estSello" aria-hidden="true"><svg class="ic"><use href="#icCheck"/></svg></span>
+    <h2 id="estTitulo"></h2>
+    <p id="estTexto"></p>
+    <ol class="mini-pasos" id="estPasos" hidden>
+      <li><span><b>Elige</b> disciplina, día y hora.</span></li>
+      <li><span>Al reservar, escoge <b>«Usar mi plan»</b>: queda en $0.</span></li>
+      <li><span>Llega 10 minutos antes. ¡Te esperamos!</span></li>
+    </ol>
+    <a class="btn acento grande-cta" id="estPrincipal" href="#"></a>
+    <a class="liga" id="estSecundario" href="#"></a>
+    <button type="button" class="cerrar" id="estCerrar" aria-label="Cerrar">×</button>
+  </div>
+</div>
+
 <div class="fija" id="fija" aria-hidden="true"><a class="btn acento" data-reservar href="#como" tabindex="-1">Reservar mi clase gratis <svg class="ic" aria-hidden="true"><use href="#icFlecha"/></svg></a></div>
 
 <script>
@@ -498,6 +530,10 @@ function medicion(w, doc) {
       w.gtag('event', nombre[0], Object.assign(datos(), extra || {}));
       if (nombre[1]) w.fbq('trackCustom', nombre[1], { origen: ORIGEN.origen });
     },
+    canje(caso) {
+      w.gtag('event', 'canje_diagnostico', Object.assign(datos(), { caso }));
+      if (caso === 'listo') w.fbq('track', 'CompleteRegistration', { origen: 'diagnostico' });
+    },
     liga(destino) { w.gtag('event', 'clic_liga_diagnostico', Object.assign(datos(), { destino, transport_type: 'beacon' })); },
     contacto(ir) {
       yIr(listo => {
@@ -509,7 +545,8 @@ function medicion(w, doc) {
 }
 const MIDE = medicion(window, document);
 
-document.querySelectorAll('[data-reservar]').forEach(a => { a.href = reservarUrl; a.rel = 'noopener'; });
+const hrefReservar = OFERTA.url ? OFERTA.url + (OFERTA.url.includes('?') ? '&' : '?') + 'o=' + encodeURIComponent(ORIGEN.origen) : reservarUrl;
+document.querySelectorAll('[data-reservar]').forEach(a => { a.href = hrefReservar; a.rel = 'noopener'; });
 $('whatsapp').href = WA;
 
 function alClic(e) {
@@ -633,6 +670,42 @@ pantalla.addEventListener('keydown', e => {
   else if (k === 'm') $('bMudo').click();
   else if (k === 'f') $('bPantalla').click();
 });
+
+(() => {
+  const ESTADOS = {
+    'listo': { t: '¡Listo! Tu clase ya está en tu cuenta', x: 'Tu Clase Diagnóstico sin costo quedó en tu cuenta de Hera. Solo falta apartar tu lugar:', pasos: true,
+      a: ['Elegir mi clase', 'https://www.herazenter.com/classes'], b: ['¿Dudas? Escríbenos', WA] },
+    'tiene': { t: 'Tu clase ya está en tu cuenta', x: 'Ya tenías tu Clase Diagnóstico sin costo. Solo falta apartar tu lugar:', pasos: true,
+      a: ['Elegir mi clase', 'https://www.herazenter.com/classes'], b: ['¿Dudas? Escríbenos', WA] },
+    'ya-clienta': { t: 'Ya eres parte de Hera', x: 'La Clase Diagnóstico sin costo es para tu primera visita y tu cuenta ya tiene planes. Escríbenos y te ayudamos a elegir tu siguiente clase.', aviso: true,
+      a: ['Escribir por WhatsApp', WA], b: ['Ver membresías', 'https://checkin.herazenter.com/membresias'] },
+    'usada': { t: 'Ya tomaste tu Clase Diagnóstico', x: 'Es una por persona. Escríbenos y te ayudamos a elegir el camino del método que va contigo.', aviso: true,
+      a: ['Escribir por WhatsApp', WA], b: ['Ver membresías', 'https://checkin.herazenter.com/membresias'] },
+    'sin-cuenta': { t: 'Falta tu cuenta de Hera', x: (/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent) ? 'Para apartar tu clase sin costo necesitas tu cuenta de Hera. Dentro de Instagram o Facebook la ventana a veces no abre: crea tu cuenta con tu correo, o abre esta página en Safari o Chrome.' : 'Para apartar tu clase sin costo necesitas tu cuenta de Hera. Créala con tu correo: toma un minuto.'), aviso: true,
+      a: ['Crear mi cuenta', null], b: ['Mejor escríbenos', WA] },
+    'ocupado': { t: 'Estamos terminando de apartarla', x: 'Tu clase se está poniendo en tu cuenta. Espera un par de minutos y vuelve a intentar; si no aparece, escríbenos.', aviso: true,
+      a: ['Intentar de nuevo', null], b: ['Escribir por WhatsApp', WA] },
+    'error': { t: 'Algo falló de nuestro lado', x: 'No pudimos poner la clase en tu cuenta. Escríbenos por WhatsApp y te la apartamos.', aviso: true,
+      a: ['Escribir por WhatsApp', WA], b: ['Intentar de nuevo', null] }
+  };
+  const caso = location.hash.slice(1), e = ESTADOS[caso];
+  if (!e) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {  }
+  const hoja = $('estado');
+  $('estTitulo').textContent = e.t; $('estTexto').textContent = e.x;
+  $('estPasos').hidden = !e.pasos;
+  hoja.classList.toggle('aviso', !!e.aviso);
+  const [ta, ua] = e.a, [tb, ub] = e.b;
+  $('estPrincipal').textContent = ta; $('estPrincipal').href = ua || hrefReservar;
+  $('estSecundario').textContent = tb; $('estSecundario').href = ub || hrefReservar;
+  const cerrar = () => { hoja.hidden = true; };
+  $('estCerrar').addEventListener('click', cerrar);
+  hoja.addEventListener('click', ev => { if (ev.target === hoja) cerrar(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrar(); });
+  hoja.hidden = false;
+  $('estPrincipal').focus({ preventScroll: true });
+  if (MIDE) MIDE.canje(caso);
+})();
 
 (() => {
   const gs = [...document.querySelectorAll('#globos .globo')];
