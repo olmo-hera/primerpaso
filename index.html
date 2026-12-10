@@ -257,12 +257,19 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .resenas .quien b{display:block;font-weight:400;font-size:14px;color:var(--carbon)}
 @media (min-width:860px){.resenas{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0}.resenas li{width:auto;max-width:none}}
 
-.metodo{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.metodo li{background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);padding:16px;display:flex;flex-direction:column;gap:6px}
-.metodo b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1;color:var(--carbon)}
-.metodo small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);line-height:1.4}
-.metodo p{font-size:14px;line-height:1.4}
-@media (min-width:860px){.metodo{grid-template-columns:repeat(4,1fr)}}
+.cuatro{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cuatro>li{--c:var(--carbon);position:relative;background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.cuatro>li::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.cuatro .d-ref{--c:#8E4A55}.cuatro .d-bar{--c:#8E9E7A}.cuatro .d-mat{--c:#D98A5B}.cuatro .d-yog{--c:#7590A3}
+.cuatro .rol{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);line-height:1.2}
+.cuatro .rol i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cuatro b{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.05;color:var(--tinta)}
+.cuatro ul{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.cuatro ul li{position:relative;padding-left:12px;font-size:13.5px;line-height:1.35;color:var(--carbon)}
+.cuatro ul li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--c)}
+@media (min-width:860px){.cuatro{grid-template-columns:repeat(4,1fr);gap:14px}.cuatro>li{padding:20px 18px 18px}}
+.caminos{background:var(--lino);border-radius:var(--radio);padding:20px;display:flex;flex-direction:column;gap:8px}
+.caminos p:not(.rotulo){font-size:15px;line-height:1.45;color:var(--carbon)}
 
 .frase{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;color:var(--carbon);text-align:center;padding:0 6px}
 
@@ -407,6 +414,17 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
     </div>
   </section>
 
+  <section class="clases4" aria-labelledby="tClases4">
+    <h2 class="seccion" id="tClases4">¿Qué clase <em>eliges?</em></h2>
+    <p class="sub">Tu clase de $0 puede ser de cualquiera de las cuatro. Si dudas, te ayudamos a elegir.</p>
+    <ul class="cuatro" role="list">
+      <li class="d-ref"><span class="rol"><i aria-hidden="true"></i>Construye fuerza</span><b>Reformer</b><ul role="list"><li>Fuerza profunda y estabilidad</li><li>Bajo impacto en tus articulaciones</li></ul></li>
+      <li class="d-bar"><span class="rol"><i aria-hidden="true"></i>Tonifica y esculpe</span><b>Barre</b><ul role="list"><li>Tonificación visible</li><li>Mejor postura</li></ul></li>
+      <li class="d-mat"><span class="rol"><i aria-hidden="true"></i>Fortalece tu centro</span><b>Pilates Mat</b><ul role="list"><li>Abdomen fuerte</li><li>Control de tu cuerpo</li></ul></li>
+      <li class="d-yog"><span class="rol"><i aria-hidden="true"></i>Libera y recupera</span><b>Yoga</b><ul role="list"><li>Movilidad y flexibilidad</li><li>Calma mental</li></ul></li>
+    </ul>
+  </section>
+
   <section id="como" aria-labelledby="tComo">
     <h2 class="seccion" id="tComo">Así de <em>fácil</em> reservas</h2>
     <ol class="pasos" role="list">
@@ -456,15 +474,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
     <a class="liga" id="ligaGoogle" href="https://maps.google.com/?cid=15955242939533603814" rel="noopener">Ver todas en Google <svg class="ic" aria-hidden="true"><use href="#icFlecha"/></svg></a>
   </section>
 
-  <section aria-labelledby="tMetodo">
-    <h2 class="seccion" id="tMetodo">¿Por dónde <em>empiezo?</em></h2>
-    <p class="sub">El método Hera Zenter tiene cuatro caminos. No tienes que decidir hoy: en tu clase te ayudamos a elegir.</p>
-    <ul class="metodo" role="list">
-      <li><b>Aire</b><small>Yoga · Pilates Mat</small><p>Para comenzar con calma y movilidad.</p></li>
-      <li><b>Tierra</b><small>Barre · Yoga · Mat</small><p>Para fortalecer desde la base.</p></li>
-      <li><b>Fuego</b><small>Reformer · Barre · Mat</small><p>Para una rutina más activa.</p></li>
-      <li><b>Agua</b><small>Todas las disciplinas</small><p>Para moverte en todo.</p></li>
-    </ul>
+  <section class="caminos" aria-labelledby="tCaminos">
+    <p class="rotulo" id="tCaminos">Después de tu clase</p>
+    <p>Puedes combinar disciplinas con tu membresía: <b>Aire</b>, <b>Tierra</b>, <b>Fuego</b> o <b>Agua</b>. No tienes que decidir hoy.</p>
     <a class="liga" href="https://checkin.herazenter.com/membresias" id="ligaMembresias2" data-membresias>Ver membresías y precios <svg class="ic" aria-hidden="true"><use href="#icFlecha"/></svg></a>
   </section>
 
