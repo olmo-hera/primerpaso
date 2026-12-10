@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sSVQ0KLwQOsfmzRzZ7RfVabYqrJZhnf/C83xdrCRtrw=' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com https://connect.facebook.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://static.wixstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net; media-src 'self'; frame-src https://www.googletagmanager.com https://*.doubleclick.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HN3xikihDjF/FjvcLOdm2Cbj8dGBy6t+++UQK1TVdwQ=' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com https://connect.facebook.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://static.wixstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net; media-src 'self'; frame-src https://www.googletagmanager.com https://*.doubleclick.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F6F1EA">
@@ -241,6 +241,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .resumen p{font-size:14px}
 .resenas{list-style:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--margen);scrollbar-width:none;margin:0 calc(-1 * var(--margen));padding:2px var(--margen) 6px;overscroll-behavior-x:contain}
 .resenas::-webkit-scrollbar{display:none}
+.comunidad{display:flex;flex-direction:column;gap:16px}
+.anillos{display:block;overflow:hidden;margin:0 calc(-1 * var(--margen));-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cinta{list-style:none;display:flex;gap:14px;width:max-content;padding:6px 0;animation:cinta 38s linear infinite}
+.anillos:hover .cinta,.anillos:focus-visible .cinta{animation-play-state:paused}
+.cinta li{flex:none;width:88px;height:88px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--terracota),var(--estrella),var(--terracota));box-shadow:var(--sombra)}
+.cinta img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--marfil);background:var(--lino)}
+@keyframes cinta{to{transform:translateX(calc(-50% - 7px))}}
+@media (min-width:860px){.cinta li{width:112px;height:112px}}
+@media (prefers-reduced-motion:reduce){.anillos{overflow-x:auto}}
 .resenas li{flex:none;width:82%;max-width:340px;scroll-snap-align:center;background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);padding:18px;display:flex;flex-direction:column;gap:10px}
 .resenas blockquote{font:italic 20px/1.3 var(--serif);color:var(--carbon)}
 .resenas .quien{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:13px;color:var(--gris)}
@@ -410,6 +419,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
       <li><span class="estrellas" aria-label="5 estrellas"><svg><use href="#icEstrella"/></svg><svg><use href="#icEstrella"/></svg><svg><use href="#icEstrella"/></svg><svg><use href="#icEstrella"/></svg><svg><use href="#icEstrella"/></svg></span><blockquote>«El lugar está hermoso, las clases son excelentes y la atención es extraordinaria.»</blockquote><div class="quien"><img class="ini" src="/media/resena-ri.jpg" width="96" height="96" loading="lazy" alt=""><div><b>Raúl I.</b>Reseña de Google</div></div></li>
     </ul>
     <a class="liga" id="ligaGoogle" href="https://maps.google.com/?cid=15955242939533603814" rel="noopener">Ver todas en Google <svg class="ic" aria-hidden="true"><use href="#icFlecha"/></svg></a>
+  </section>
+
+  <section class="comunidad" aria-labelledby="tComunidad">
+    <h2 class="seccion" id="tComunidad">Nuestra <em>comunidad</em></h2>
+    <p class="sub">Así se ven las clases en Hera, en las historias de quienes vienen.</p>
+    <a class="anillos" id="ligaComunidad" href="https://www.instagram.com/stories/highlights/18006958616941832/" rel="noopener" aria-label="Ver las historias de la comunidad Hera en Instagram">
+      <ul class="cinta" role="list"><li><img src="/media/comunidad-1.jpg" width="240" height="240" loading="lazy" alt="Alumnas con gorros navideños en clase de Barre"></li><li><img src="/media/comunidad-2.jpg" width="240" height="240" loading="lazy" alt="Alumnas después de clase en la barra"></li><li><img src="/media/comunidad-3.jpg" width="240" height="240" loading="lazy" alt="Grupo de alumnas en el Reformer"></li><li><img src="/media/comunidad-4.jpg" width="240" height="240" loading="lazy" alt="Grupo al terminar la clase de Barre"></li><li><img src="/media/comunidad-5.jpg" width="240" height="240" loading="lazy" alt="Alumnas en el Reformer"></li><li><img src="/media/comunidad-6.jpg" width="240" height="240" loading="lazy" alt="Grupo de alumnas en la barra"></li><li><img src="/media/comunidad-7.jpg" width="240" height="240" loading="lazy" alt="Alumnas sonriendo en el Reformer"></li><li><img src="/media/comunidad-8.jpg" width="240" height="240" loading="lazy" alt="Grupo de la clase de las 7 en el Reformer"></li><li><img src="/media/comunidad-9.jpg" width="240" height="240" loading="lazy" alt="Grupo al terminar la clase de Barre"></li><li><img src="/media/comunidad-10.jpg" width="240" height="240" loading="lazy" alt="Dos alumnas frente al espejo"></li><li aria-hidden="true"><img src="/media/comunidad-1.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-2.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-3.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-4.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-5.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-6.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-7.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-8.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-9.jpg" width="240" height="240" loading="lazy" alt=""></li><li aria-hidden="true"><img src="/media/comunidad-10.jpg" width="240" height="240" loading="lazy" alt=""></li></ul>
+    </a>
+    <a class="liga" href="https://www.instagram.com/stories/highlights/18006958616941832/" rel="noopener" data-comunidad>Ver historias en Instagram <svg class="ic" aria-hidden="true"><use href="#icFlecha"/></svg></a>
   </section>
 
   <section aria-labelledby="tMetodo">
@@ -586,12 +604,13 @@ document.querySelectorAll('[data-reservar]').forEach(a => { a.href = hrefReserva
 $('whatsapp').href = WA;
 
 function alClic(e) {
-  const a = e.target.closest && e.target.closest('a[data-reservar], a#whatsapp, a[data-membresias], a#ligaGoogle');
+  const a = e.target.closest && e.target.closest('a[data-reservar], a#whatsapp, a[data-membresias], a#ligaGoogle, a#ligaComunidad, a[data-comunidad]');
   if (!a || e.defaultPrevented) return;
   if (e.type === 'auxclick' && e.button !== 1) return;
   if (!MIDE) return;
   const aqui = e.type === 'click' && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
   const href = a.href;
+  if (a.matches('a#ligaComunidad, a[data-comunidad]')) { MIDE.liga('instagram'); return; }
   if (a.matches('a[data-membresias], a#ligaGoogle')) { MIDE.liga(a.id === 'ligaGoogle' ? 'google' : 'membresias'); return; }
   if (aqui) e.preventDefault();
   const ir = () => { if (aqui) window.location.assign(href); };
