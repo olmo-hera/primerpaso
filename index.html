@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e8JK0dlXNwvg8uydEi2q+EL9nFna69/J5NJ+Dkqyyso=' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com https://connect.facebook.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://static.wixstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net; media-src 'self'; frame-src https://www.googletagmanager.com https://*.doubleclick.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wKP4cxwZ3t6OHZaLpew3cgN0vomVJTBqXg0rT/5Vw0E=' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com https://connect.facebook.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://static.wixstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.google.com https://www.google.com.mx https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net; media-src 'self'; frame-src https://www.googletagmanager.com https://*.doubleclick.net; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F6F1EA">
@@ -120,6 +120,9 @@ h2.seccion{font-family:var(--serif);font-weight:400;color:var(--carbon);font-siz
 .mini-pasos li{counter-increment:p;display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:15px;color:var(--carbon)}
 .mini-pasos li::before{content:counter(p);flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--lino);font-family:var(--num);font-size:12px}
 .estado .liga{align-self:center}
+.disciplinas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.disciplinas .btn{min-height:56px;padding:0 10px;font-size:13px;letter-spacing:.08em;white-space:nowrap}
+.disciplinas[hidden],.estado .btn[hidden]{display:none}
 .estado .cerrar{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--gris)}
 @media (min-width:860px){.estado{align-items:center}.estado .hoja{border-radius:var(--radio)}}
 
@@ -458,10 +461,16 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
     <h2 id="estTitulo"></h2>
     <p id="estTexto"></p>
     <ol class="mini-pasos" id="estPasos" hidden>
-      <li><span><b>Elige</b> disciplina, día y hora.</span></li>
+      <li><span><b>Elige tu disciplina</b> aquí abajo: se abre su agenda.</span></li>
       <li><span>Al reservar, escoge <b>«Usar mi plan»</b>: queda en $0.</span></li>
       <li><span>Llega 10 minutos antes. ¡Te esperamos!</span></li>
     </ol>
+    <div class="disciplinas" id="estDisc" hidden>
+      <a class="btn acento" href="https://www.herazenter.com/booking-calendar/pilates-reformer">Pilates Reformer</a>
+      <a class="btn acento" href="https://www.herazenter.com/booking-calendar/pilates-mat">Pilates Mat</a>
+      <a class="btn acento" href="https://www.herazenter.com/booking-calendar/barre">Barre</a>
+      <a class="btn acento" href="https://www.herazenter.com/booking-calendar/yoga">Yoga</a>
+    </div>
     <a class="btn acento grande-cta" id="estPrincipal" href="#"></a>
     <a class="liga" id="estSecundario" href="#"></a>
     <button type="button" class="cerrar" id="estCerrar" aria-label="Cerrar">×</button>
@@ -472,7 +481,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 
 <script>
 'use strict';
-const OFERTA = { planId: 'bf37a86d-bd5c-4af0-b3cf-08e172bfe274', url: '' };
+const OFERTA = { planId: 'bf37a86d-bd5c-4af0-b3cf-08e172bfe274', url: 'https://www.herazenter.com/?primerpaso=1' };
 const COMPRA = 'https://www.herazenter.com/pricing-plans/personalizaci-n-del-plan?planId='; const WA = 'https://wa.me/523338063361?text=' + encodeURIComponent('Hola, vengo de la página de la Clase Diagnóstico y quiero ayuda para reservar.');
 const $ = id => document.getElementById(id);
 const WA_RESERVA = 'https://wa.me/523338063361?text=' + encodeURIComponent('Hola, quiero reservar mi Clase Diagnóstico sin costo.');
@@ -694,6 +703,7 @@ pantalla.addEventListener('keydown', e => {
   const hoja = $('estado');
   $('estTitulo').textContent = e.t; $('estTexto').textContent = e.x;
   $('estPasos').hidden = !e.pasos;
+  $('estDisc').hidden = !e.pasos; $('estPrincipal').hidden = !!e.pasos;
   hoja.classList.toggle('aviso', !!e.aviso);
   const [ta, ua] = e.a, [tb, ub] = e.b;
   $('estPrincipal').textContent = ta; $('estPrincipal').href = ua || hrefReservar;
@@ -703,7 +713,7 @@ pantalla.addEventListener('keydown', e => {
   hoja.addEventListener('click', ev => { if (ev.target === hoja) cerrar(); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrar(); });
   hoja.hidden = false;
-  $('estPrincipal').focus({ preventScroll: true });
+  (e.pasos ? $('estDisc').querySelector('a') : $('estPrincipal')).focus({ preventScroll: true });
   if (MIDE) MIDE.canje(caso);
 })();
 
